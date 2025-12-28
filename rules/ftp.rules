@@ -19,3 +19,10 @@
 # FTP RULES
 #-----------
 
+#-----
+# SATAN-style FTP scan detection
+#-----
+
+alert tcp $EXTERNAL_NET any -> $HOME_NET 21 (msg:"PROTOCOL-FTP anonymous login detected"; flow:to_server,established; content:"USER"; nocase; content:"anonymous"; distance:1; nocase; pcre:"/^USER\s+anonymous/smi"; flowbits:set,ftp.anonymous.login; metadata:ruleset community, service ftp; classtype:suspicious-login; sid:1000001; rev:1;)
+
+alert tcp $EXTERNAL_NET any -> $HOME_NET 21 (msg:"PROTOCOL-FTP SATAN-style scan - anonymous login followed by SITE EXEC"; flow:to_server,established; content:"SITE"; nocase; content:"EXEC"; distance:0; nocase; pcre:"/^SITE\s+EXEC/smi"; flowbits:isset,ftp.anonymous.login; metadata:ruleset community, service ftp; classtype:attempted-recon; sid:1000002; rev:1;)
