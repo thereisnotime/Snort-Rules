@@ -8,8 +8,8 @@
 # 
 # The VRT Certified Rules are owned by Sourcefire, Inc. The GPL Rules were created
 # by Sourcefire and other third parties. The GPL Rules created by Sourcefire are
-# owned by Sourcefire, Inc., and the GPL Rules not created by Sourcefire are owned by
-# their respective creators. Please see http://www.snort.org/snort/snort-team/ for a
+# owned by Sourcefire, Inc., and the GPL Rules not created by Sourcefire are owned
+# by their respective creators. Please see http://www.snort.org/snort/snort-team/ for a
 # list of third party owners and their respective copyrights.
 # 
 # In order to determine what rules are VRT Certified Rules or GPL Rules, please refer
@@ -19,3 +19,4 @@
 # FTP RULES
 #-----------
 
+alert tcp $EXTERNAL_NET any -> $HOME_NET 21 (msg:"FTP Bruteforce attempt detected"; flow:to_server,established; content:"USER"; pcre:"/USER\s+[^\r\n]+/i"; threshold:type both, track by_src, count 5, seconds 60; sid:1000003; rev:1; classtype:attempted-dos;)
