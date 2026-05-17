@@ -19,3 +19,4 @@
 # FTP RULES
 #-----------
 
+alert tcp $EXTERNAL_NET any -> $HOME_NET 21 (msg:"FTP Bruteforce attempt detected"; flow:to_server,established; content:"USER"; pcre:"/USER\s+[^\r\n]+/i"; threshold:type both, track by_src, count 5, seconds 60; sid:1000003; rev:1; classtype:attempted-dos;)
